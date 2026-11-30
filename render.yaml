@@ -1,0 +1,21 @@
+# Render blueprint — deploys the Together backend as a free always-on web service.
+services:
+  - type: web
+    name: together-backend
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # JWT + OTP secrets are generated once by Render and kept across restarts,
+      # so logins stay valid even though the JSON store is ephemeral.
+      - key: JWT_SECRET
+        generateValue: true
+      - key: OTP_PEPPER
+        generateValue: true
+      # To use Firestore for permanent data, add FIREBASE_SERVICE_ACCOUNT here
+      # (paste the whole service-account JSON as the value) and redeploy.

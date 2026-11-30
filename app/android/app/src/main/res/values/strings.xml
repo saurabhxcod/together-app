@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Together</string>
+    <string name="accessibility_description">Together uses this to detect when a limited app opens and show the restriction screen. It does not read screen content.</string>
+</resources>

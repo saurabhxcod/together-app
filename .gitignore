@@ -1,0 +1,17 @@
+# dependencies
+**/node_modules/
+# RN / Android build output
+app/android/.gradle/
+app/android/app/build/
+app/android/build/
+app/android/local.properties
+app/ios/Pods/
+app/ios/build/
+# backend runtime data & secrets
+backend/data/
+*.keystore
+# packaged artifacts
+dist/
+*.apk
+*.log
+.DS_Store
